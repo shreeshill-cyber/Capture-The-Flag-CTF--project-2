@@ -1,226 +1,83 @@
----
+# Project 2 – CTF Flags Findings
 
-````markdown id="ctf_full_report_002"
-# 🚩 Project 2 – CTF Flags Findings Report
+## Overview
+This project demonstrates a Capture The Flag (CTF) security assessment performed on a vulnerable web application environment. The objective was to identify, exploit, and document common web application vulnerabilities such as XSS, SQL Injection, Command Injection, File Upload flaws, and Access Control weaknesses.
 
-## 📌 Overview
-This project is a Capture The Flag (CTF) exercise where multiple web application vulnerabilities were identified and exploited in a controlled environment. Each flag represents successful exploitation of a security weakness such as XSS, SQL Injection, Command Injection, File Inclusion, and insecure configurations.
-
----
-
-## 🎯 Objective
-- Identify and exploit common web application vulnerabilities
-- Extract hidden flags from insecure systems
-- Understand real-world attack techniques
-- Document exploitation steps and results
+Each discovered flag represents successful exploitation of a specific security vulnerability.
 
 ---
 
-## 🚩 Flags Captured
+## Tech Stack
+- Web Application (Vulnerable Lab Environment)
+- Browser Developer Tools
+- Linux / Web Server Backend
+- HTTP / HTTPS Requests
+- Security Testing Techniques (OWASP Top 10)
 
 ---
 
-### 🔐 Flag 1
-- **Vulnerability:** Hidden content + XSS
-- **Description:** Page source contained hidden flag and was vulnerable to XSS
-- **Exploitation:** Viewed page source and injected XSS payload in input field
-- **Result:** `flag{f76sdfkg6sjf}`
+## Project Workflow
+
+### Day 1 – Reconnaissance & Basic Exploitation
+- Identified hidden content in page source code
+- Discovered hardcoded credentials in client-side code
+- Located sensitive information in robots.txt file
+- Extracted initial flags from exposed application components
 
 ---
 
-### 🔐 Flag 2
-- **Vulnerability:** XSS / Input Injection
-- **Description:** Networking page DNS input field was vulnerable
-- **Exploitation:** Injected XSS payload into input field
-- **Result:** `flag{ksdnd99dkas}`
+### Day 2 – Injection Attacks
+- Performed SQL Injection on login page
+- Tested and confirmed Cross-Site Scripting (XSS) vulnerabilities
+- Identified stored XSS in comment section
+- Executed command injection on DNS check functionality
 
 ---
 
-### 🔐 Flag 3
-- **Vulnerability:** Stored XSS
-- **Description:** Comment section vulnerable to stored XSS
-- **Exploitation:** Injected script:
-```html id="xss1"
-<script>alert('xss')</script>
-````
-
-* **Result:** `flag{sd7fk1nctx}`
+### Day 3 – Advanced Exploitation
+- Exploited unrestricted file upload vulnerability using malicious payloads
+- Performed Local File Inclusion (LFI) to access restricted files
+- Bypassed weak access control using predictable parameters
+- Extracted sensitive system and application-level flags
 
 ---
 
-### 🔐 Flag 4
-
-* **Vulnerability:** Command Injection
-* **Description:** Networking page allowed system command execution
-* **Exploitation:** Accessed `/etc/passwd`
-* **Result:** `flag{nckd97dk6sh2}`
-
----
-
-### 🔐 Flag 5
-
-* **Vulnerability:** Unrestricted File Upload
-* **Description:** VR Planner allowed malicious file upload
-* **Exploitation:** Uploaded PHP webshell (`shell.php.jpg`)
-* **Result:** `flag{mmssdi73g}`
+## Security Vulnerabilities Identified
+- Cross-Site Scripting (XSS & Stored XSS)
+- SQL Injection (SQLi)
+- Command Injection
+- Unrestricted File Upload
+- Local File Inclusion (LFI)
+- Broken Access Control
+- Information Disclosure
+- Hardcoded Credentials
 
 ---
 
-### 🔐 Flag 6
+## Key Security Findings
 
-* **Vulnerability:** Unrestricted File Upload
-* **Description:** File upload bypass using double extension
-* **Exploitation:** Uploaded malicious file (`shell.php.jpg`)
-* **Result:** `flag{ld8skd62hdd}`
-
----
-
-### 🔐 Flag 7
-
-* **Vulnerability:** SQL Injection
-* **Description:** Login page vulnerable to SQL injection
-* **Exploitation:** Injected payload:
-
-```sql id="sql1"
-admin'--
-```
-
-* **Result:** `flag{bcs92sjsk233}`
+- Input validation was insufficient across multiple endpoints
+- Server-side sanitization was missing in critical functions
+- Sensitive files and parameters were exposed to unauthorized users
+- Authentication and authorization controls were weak or predictable
+- File upload restrictions could be bypassed using extension manipulation
 
 ---
 
-### 🔐 Flag 8
+## Key Learnings
 
-* **Vulnerability:** Hardcoded Credentials
-* **Description:** Login page contained credentials in client-side code
-* **Exploitation:** Inspected page source (HTML/JS)
-* **Result:** `flag{87fsdkf6djf}`
-
----
-
-### 🔐 Flag 9
-
-* **Vulnerability:** Information Disclosure (robots.txt)
-* **Description:** Sensitive data exposed in robots.txt
-* **Exploitation:** Accessed:
-
-```
-/robots.txt
-```
-
-* **Result:** `flag{dkkdudfkdy23}`
+- Practical understanding of OWASP Top 10 vulnerabilities
+- Real-world exploitation techniques used in web security testing
+- Importance of input validation and secure coding practices
+- How attackers chain multiple vulnerabilities for deeper access
+- Hands-on experience with CTF-style penetration testing
 
 ---
 
-### 🔐 Flag 10
-
-* **Vulnerability:** Command Injection
-* **Description:** DNS check tool vulnerable to command execution
-* **Exploitation:**
-
-```
-www.example.com | cat /app/vendors.txt
-```
-
-* **Result:** `flag{ksdnd99dkas}`
+## Conclusion
+This project demonstrates real-world web application security weaknesses through a structured Capture The Flag (CTF) exercise. It highlights the importance of secure coding practices, proper access control, and input validation to prevent exploitation.
 
 ---
 
-### 🔐 Flag 11
-
-* **Vulnerability:** Command Injection
-* **Description:** DNS input allowed command chaining
-* **Exploitation:**
-
-```
-8.8.8.8 | cat vendors.txt
-```
-
-* **Result:** `flag{opshdkasy78s}`
-
----
-
-### 🔐 Flag 12
-
-* **Vulnerability:** Command Injection
-* **Description:** networking.php vulnerable to system command execution
-* **Exploitation:** Attempted `/etc/passwd` access via injection
-* **Result:** `flag{hsk23oncsd}`
-
----
-
-### 🔐 Flag 13
-
-* **Vulnerability:** Command Injection
-* **Description:** souvenirs.php vulnerable to system command execution
-* **Exploitation:**
-
-```
-shirt;system('cat /etc/passwd')
-```
-
-* **Result:** `flag{jdka7sk23dd}`
-
----
-
-### 🔐 Flag 14
-
-* **Vulnerability:** Broken Access Control
-* **Description:** Admin page used predictable ID parameter
-* **Exploitation:**
-
-```
-/admin_legal_data.php?admin=87
-```
-
-* **Result:** `flag{dks93jdlsd7dj}`
-
----
-
-### 🔐 Flag 15
-
-* **Vulnerability:** Local File Inclusion (LFI)
-* **Description:** disclaimer.php vulnerable to file path manipulation
-* **Exploitation:**
-
-```
-disclaimer.php?page=old_disclaimers/disclaimer_1.txt
-```
-
-* **Result:** `flag{dksdf7sjd5sg}`
-
----
-
-## 🛠️ Vulnerabilities Covered
-
-* SQL Injection (SQLi)
-* Cross-Site Scripting (XSS & Stored XSS)
-* Command Injection
-* File Upload Vulnerabilities
-* Local File Inclusion (LFI)
-* Hardcoded Credentials
-* Broken Access Control
-* Information Disclosure (robots.txt)
-
----
-
-## 📊 Summary
-
-This CTF exercise demonstrated multiple real-world web application vulnerabilities and their exploitation methods. Each flag represents successful identification and exploitation of security flaws.
-
----
-
-## 👤 Author
-
-Shree Shill
-Cybersecurity Bootcamp – Project 2 CTF
-
-```
-
----
-
-If you want next step, I can:
-- :contentReference[oaicite:0]{index=0}
-- or :contentReference[oaicite:1]{index=1}
-- or :contentReference[oaicite:2]{index=2}
-```
+## Author
+Shree Shill – Cybersecurity Engineer
